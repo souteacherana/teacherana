@@ -6,6 +6,13 @@
   --rosa: #ffc2d9;
   --rosa-forte: #ff7fae;
   --vinho: #b03a6b;
+  font-family: var(--font-fredoka), "Trebuchet MS", system-ui, sans-serif;
+  color: var(--vinho);
+  background:
+    radial-gradient(120% 70% at 50% 0%, #fff5f9 0%, transparent 60%),
+    linear-gradient(180deg, #ffd3e4 0%, #ffe6f0 45%, #ffcfe1 100%);
+}
+.emmy .cena {
   position: relative;
   min-height: 100vh;
   min-height: 100dvh;
@@ -13,11 +20,6 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-family: var(--font-fredoka), "Trebuchet MS", system-ui, sans-serif;
-  color: var(--vinho);
-  background:
-    radial-gradient(120% 70% at 50% 0%, #fff5f9 0%, transparent 60%),
-    linear-gradient(180deg, #ffd3e4 0%, #ffe6f0 45%, #ffcfe1 100%);
 }
 
 /* ---------- título ---------- */
@@ -76,7 +78,34 @@
 .emmy .orelha-d { animation-delay: -1.2s; }
 .emmy .olhos { transform-box: fill-box; transform-origin: 50% 50%; animation: emmy-pisca 4s infinite; }
 
+/* ---------- lista de links ---------- */
+.emmy .descer { position: absolute; z-index: 6; left: 50%; bottom: 18px; translate: -50% 0; padding: 10px 20px; border-radius: 999px; background: #fff; color: var(--vinho); font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap; box-shadow: 0 5px 0 var(--rosa-forte); animation: emmy-chama 1.8s ease-in-out infinite; }
+.emmy .descer:hover { background: #fff5f9; }
+
+.emmy .lista { position: relative; z-index: 4; background: #ff9cc3; padding: clamp(48px, 7vw, 96px) 16px clamp(56px, 8vw, 110px); }
+.emmy .lista h2 { text-align: center; font-size: clamp(34px, 5.4vw, 64px); font-weight: 700; line-height: 1.05; color: #fff; text-shadow: 0 0.08em 0 var(--rosa-forte); }
+.emmy .lista-sub { max-width: 520px; margin: 14px auto 0; text-align: center; font-size: 18px; line-height: 1.4; color: #7d2449; }
+.emmy .modulos { max-width: 860px; margin: clamp(28px, 4vw, 48px) auto 0; display: grid; gap: 18px; }
+.emmy .modulo { background: #fff; border-radius: 28px; padding: 22px clamp(16px, 2.6vw, 28px) 12px; box-shadow: 0 8px 0 rgba(214, 72, 130, 0.35); }
+.emmy .modulo h3 { font-size: 24px; font-weight: 700; color: var(--rosa-forte); margin-bottom: 6px; }
+.emmy .modulo ul { list-style: none; }
+.emmy .modulo li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 2px dashed #ffd3e4; }
+.emmy .modulo li:first-child { border-top: 0; }
+.emmy .arq { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; min-width: 0; }
+.emmy .arq a { color: #7d2449; font-size: 18px; font-weight: 500; text-decoration: none; overflow-wrap: anywhere; }
+.emmy .arq a:hover { text-decoration: underline; }
+.emmy .ext { font-size: 14px; color: #c97a9c; }
+.emmy .selo { flex: none; padding: 3px 10px; border-radius: 999px; background: #ffe3ee; color: var(--vinho); font-size: 13px; font-weight: 600; }
+.emmy .selo-tarefa { background: #fff1c9; color: #8a5a00; }
+.emmy .copiar { flex: none; min-width: 124px; padding: 10px 16px; border: 0; border-radius: 999px; background: var(--rosa-forte); color: #fff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 0 #d64882; transition: transform 0.12s, box-shadow 0.12s, background 0.2s; }
+.emmy .copiar:hover { background: #ff6ba1; }
+.emmy .copiar:active { transform: translateY(3px); box-shadow: 0 1px 0 #d64882; }
+.emmy .copiar:focus-visible, .emmy .arq a:focus-visible, .emmy .descer:focus-visible { outline: 3px solid #7d2449; outline-offset: 3px; }
+.emmy .copiado, .emmy .copiado:hover { background: #3fb984; box-shadow: 0 4px 0 #2a8f63; }
+.emmy .fim { margin-top: 36px; text-align: center; font-size: 22px; font-weight: 600; color: #fff; }
+
 /* ---------- animações ---------- */
+@keyframes emmy-chama { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes emmy-pulo { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-3%) rotate(1.5deg); } }
 @keyframes emmy-flutua { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(18px, -12px); } }
 @keyframes emmy-sobe { 0% { transform: translateY(0) rotate(-12deg); opacity: 0; } 12% { opacity: 0.85; } 85% { opacity: 0.6; } 100% { transform: translateY(-105vh) rotate(14deg); opacity: 0; } }
@@ -85,6 +114,8 @@
 @keyframes emmy-pisca { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
 
 @media (max-width: 600px) {
+  .emmy .modulo li { flex-direction: column; align-items: stretch; }
+  .emmy .copiar { width: 100%; }
   .emmy .n3, .emmy .n5 { display: none; }
   .emmy .n4 { top: 52%; }
   .emmy .c1 { --x: -2%; }
