@@ -1,0 +1,99 @@
+/* Página /emmy. Todo o estilo fica preso à classe raiz .emmy para não vazar nas outras rotas. */
+.emmy, .emmy *, .emmy *::before, .emmy *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.emmy {
+  --rosa-claro: #ffe3ee;
+  --rosa: #ffc2d9;
+  --rosa-forte: #ff7fae;
+  --vinho: #b03a6b;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-fredoka), "Trebuchet MS", system-ui, sans-serif;
+  color: var(--vinho);
+  background:
+    radial-gradient(120% 70% at 50% 0%, #fff5f9 0%, transparent 60%),
+    linear-gradient(180deg, #ffd3e4 0%, #ffe6f0 45%, #ffcfe1 100%);
+}
+
+/* ---------- título ---------- */
+.emmy h1 {
+  position: relative;
+  z-index: 5;
+  margin-top: clamp(40px, 9vh, 110px);
+  padding: 0 16px;
+  text-align: center;
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  font-size: clamp(64px, 13.5vw, 190px);
+  color: #fff;
+  /* contorno feito com sombras: -webkit-text-stroke deixa falhas nas curvas desta fonte */
+  --o: 0.045em;
+  text-shadow:
+    var(--o) 0 0 var(--rosa-forte), calc(var(--o) * -1) 0 0 var(--rosa-forte),
+    0 var(--o) 0 var(--rosa-forte), 0 calc(var(--o) * -1) 0 var(--rosa-forte),
+    calc(var(--o) * 0.7) calc(var(--o) * 0.7) 0 var(--rosa-forte), calc(var(--o) * -0.7) calc(var(--o) * 0.7) 0 var(--rosa-forte),
+    calc(var(--o) * 0.7) calc(var(--o) * -0.7) 0 var(--rosa-forte), calc(var(--o) * -0.7) calc(var(--o) * -0.7) 0 var(--rosa-forte),
+    0 0.1em 0 var(--rosa-forte),
+    0 0.16em 0.18em rgba(214, 72, 130, 0.35);
+}
+.emmy .linha { display: block; animation: emmy-pulo 2.6s ease-in-out infinite; }
+.emmy .nome { color: #fff7fb; animation-delay: 0.25s; }
+
+/* ---------- céu ---------- */
+.emmy .ceu { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.emmy .nuvem { position: absolute; width: var(--w); filter: drop-shadow(0 10px 0 rgba(255, 143, 184, 0.28)); animation: emmy-flutua var(--t, 9s) ease-in-out infinite; }
+.emmy .n1 { --w: clamp(120px, 20vw, 280px); top: 5%; left: 3%; --t: 9s; }
+.emmy .n2 { --w: clamp(96px, 15vw, 210px); top: 13%; right: 5%; --t: 11s; animation-delay: -3s; }
+.emmy .n3 { --w: clamp(80px, 12vw, 170px); top: 42%; left: 9%; --t: 10s; animation-delay: -5s; }
+.emmy .n4 { --w: clamp(110px, 17vw, 240px); top: 47%; right: 7%; --t: 12s; animation-delay: -2s; }
+.emmy .n5 { --w: clamp(70px, 10vw, 140px); top: 58%; left: 44%; --t: 8s; animation-delay: -6s; opacity: 0.85; }
+.emmy .n5 .nuvem-rosto { display: none; }
+
+.emmy .coracao { position: absolute; bottom: -40px; color: var(--rosa-forte); opacity: 0; animation: emmy-sobe linear infinite; }
+.emmy .coracao:nth-of-type(odd) { color: #fff; }
+
+/* ---------- chão e coelhinhos ---------- */
+.emmy .chao { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(190px, 34vh, 360px); z-index: 3; pointer-events: none; }
+.emmy .colina { position: absolute; border-radius: 50%; }
+.emmy .colina-fundo { left: -20%; right: 35%; bottom: -62%; height: 130%; background: #ffb0cf; }
+.emmy .colina-frente { left: 18%; right: -25%; bottom: -70%; height: 130%; background: #ff9cc3; }
+
+.emmy .coelho { position: absolute; bottom: var(--b); left: var(--x); width: var(--w); transform-origin: 50% 100%; animation: emmy-salto var(--t, 1.5s) cubic-bezier(0.3, 0, 0.3, 1) infinite; filter: drop-shadow(0 6px 0 rgba(214, 72, 130, 0.2)); }
+.emmy .c1 { --w: clamp(70px, 11vw, 150px); --x: 5%; --b: 30%; --t: 1.7s; }
+.emmy .c2 { --w: clamp(84px, 13vw, 180px); --x: 24%; --b: 40%; --t: 1.45s; animation-delay: -0.5s; }
+.emmy .c3 { --w: clamp(96px, 15vw, 210px); --x: calc(50% - clamp(48px, 7.5vw, 105px)); --b: 26%; --t: 1.6s; animation-delay: -0.9s; }
+.emmy .c4 { --w: clamp(80px, 12vw, 170px); --x: 67%; --b: 34%; --t: 1.35s; animation-delay: -0.2s; }
+.emmy .c5 { --w: clamp(64px, 10vw, 140px); --x: 85%; --b: 24%; --t: 1.8s; animation-delay: -1.1s; }
+.emmy .c2, .emmy .c5 { scale: -1 1; }
+
+.emmy .orelha { transform-box: fill-box; transform-origin: 50% 100%; animation: emmy-orelha 2.4s ease-in-out infinite; }
+.emmy .orelha-d { animation-delay: -1.2s; }
+.emmy .olhos { transform-box: fill-box; transform-origin: 50% 50%; animation: emmy-pisca 4s infinite; }
+
+/* ---------- animações ---------- */
+@keyframes emmy-pulo { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-3%) rotate(1.5deg); } }
+@keyframes emmy-flutua { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(18px, -12px); } }
+@keyframes emmy-sobe { 0% { transform: translateY(0) rotate(-12deg); opacity: 0; } 12% { opacity: 0.85; } 85% { opacity: 0.6; } 100% { transform: translateY(-105vh) rotate(14deg); opacity: 0; } }
+@keyframes emmy-salto { 0%, 100% { transform: translateY(0) scaleY(0.94) scaleX(1.05); } 18% { transform: translateY(0) scaleY(0.9) scaleX(1.08); } 55% { transform: translateY(-26%) scaleY(1.05) scaleX(0.97); } }
+@keyframes emmy-orelha { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+@keyframes emmy-pisca { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+
+@media (max-width: 600px) {
+  .emmy .n3, .emmy .n5 { display: none; }
+  .emmy .n4 { top: 52%; }
+  .emmy .c1 { --x: -2%; }
+  .emmy .c2 { --x: 17%; }
+  .emmy .c4 { --x: 66%; }
+  .emmy .c5 { --x: 84%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emmy *, .emmy *::before, .emmy *::after { animation: none !important; }
+  .emmy .coracao { display: none; }
+}
