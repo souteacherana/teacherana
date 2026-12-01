@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
+import Copiar from '@/components/emmy/Copiar';
 import { fredoka } from '@/lib/fonts';
 import './emmy.css';
 
@@ -82,9 +83,60 @@ const CORACOES = [
   { left: '91%', size: 16, delay: 8, dur: 10 },
 ];
 
+const BASE = 'https://uf1zryrgsgn1eqk8.public.blob.vercel-storage.com/trilha-do-professor-empreendedor';
+
+/* Arquivos da Trilha do Professor Empreendedor no blob. Para mudar a lista, edite só aqui. */
+const MODULOS: { titulo: string; arquivos: { nome: string; path: string; tarefa?: boolean }[] }[] = [
+  { titulo: 'Módulo 1', arquivos: [{ nome: 'Pilares de um professor valorizado', path: 'modulo-01/modulo-1-pilares-de-um-professor-valorizado.pdf' }] },
+  {
+    titulo: 'Módulo 2',
+    arquivos: [
+      { nome: 'Precificação', path: 'modulo-02/modulo-2-precificacao.pdf' },
+      { nome: 'Controle financeiro empresarial', path: 'modulo-02/tarefas/controle-financeiro-empresarial.xlsx', tarefa: true },
+      { nome: 'Controle financeiro pessoal', path: 'modulo-02/tarefas/controle-financeiro-pessoal.xls', tarefa: true },
+      { nome: 'Tabela de crescimento próspero', path: 'modulo-02/tarefas/tabela-de-crescimento-prospero.xlsx', tarefa: true },
+      { nome: 'VHS', path: 'modulo-02/tarefas/vhs.docx', tarefa: true },
+    ],
+  },
+  {
+    titulo: 'Módulo 3',
+    arquivos: [
+      { nome: 'Gestão de tempo', path: 'modulo-03/modulo-3-gestao-de-tempo.pdf' },
+      { nome: 'Schedule: exercício do encontro', path: 'modulo-03/tarefas/schedule-exercicio-do-encontro-0203.xls', tarefa: true },
+    ],
+  },
+  { titulo: 'Módulo 4', arquivos: [{ nome: 'Formas de divulgação', path: 'modulo-04/modulo-4-o-formas-de-divulgacao.pdf' }] },
+  {
+    titulo: 'Módulo 5',
+    arquivos: [
+      { nome: 'Instagram', path: 'modulo-05/modulo-5-instagram.pdf' },
+      { nome: 'Editorial de planejamento de divulgação 2025', path: 'modulo-05/tarefas/editorial-de-planejamento-de-divulgacao-2025-10k.xlsx', tarefa: true },
+      { nome: 'Editorial de planejamento Instagram 2023', path: 'modulo-05/tarefas/editorial-planejamento-instagram-2023-pronto.xlsx', tarefa: true },
+      { nome: 'Modelo de controle de tráfego pago', path: 'modulo-05/tarefas/modelo-de-controle-de-trafego-pago.xlsx', tarefa: true },
+    ],
+  },
+  {
+    titulo: 'Módulo 6',
+    arquivos: [
+      { nome: 'Reunião de negócios', path: 'modulo-06/modulo-6-reuniao-de-negocios.pdf' },
+      { nome: 'Reunião de negócios: sequência', path: 'modulo-06/modulo-6-reuniao-de-negocios-sequencia.pdf' },
+      { nome: 'Desafio 7D', path: 'modulo-06/tarefas/desafio-7d.pdf', tarefa: true },
+      { nome: 'Desafio 7D: relatório', path: 'modulo-06/tarefas/desafio-7d-relatorio.docx', tarefa: true },
+      { nome: 'Modelo de script', path: 'modulo-06/tarefas/modelo-de-script.pdf', tarefa: true },
+    ],
+  },
+  { titulo: 'Módulo 7', arquivos: [{ nome: 'Técnica de venda', path: 'modulo-07/modulo-7-tecnica-de-venda.pdf' }] },
+  { titulo: 'Módulo 8', arquivos: [{ nome: 'Encontro: contrato e retenção', path: 'modulo-08/modulo-8-o-encontro-contrato-e-retencao.pdf' }] },
+  { titulo: 'Módulo 9', arquivos: [{ nome: 'Encontro: escalando seus ganhos', path: 'modulo-09/modulo-9-o-encontro-escalando-seus-ganhos.pdf' }] },
+  { titulo: 'Módulo 10', arquivos: [{ nome: 'Primeiros passos de um infoproduto', path: 'modulo-10/modulo-10-o-primeiros-passos-de-um-infoproduto.pdf' }] },
+];
+
+const TOTAL = MODULOS.reduce((n, m) => n + m.arquivos.length, 0);
+
 export default function Emmy() {
   return (
     <main className={`emmy ${fredoka.variable}`}>
+      <div className="cena">
       <div className="ceu" aria-hidden>
         <Nuvem className="n1" />
         <Nuvem className="n2" />
@@ -120,6 +172,41 @@ export default function Emmy() {
         <Coelho className="c4" />
         <Coelho className="c5" />
       </div>
+
+      <a href="#links" className="descer">
+        Os links estão aqui embaixo <span aria-hidden>↓</span>
+      </a>
+      </div>
+
+      <section className="lista" id="links">
+        <h2>Os links da Trilha</h2>
+        <p className="lista-sub">São {TOTAL} arquivos. Clique em “Copiar link” e cole no Astron Members.</p>
+        <div className="modulos">
+          {MODULOS.map((m) => (
+            <article key={m.titulo} className="modulo">
+              <h3>{m.titulo}</h3>
+              <ul>
+                {m.arquivos.map((a) => {
+                  const url = `${BASE}/${a.path}`;
+                  return (
+                    <li key={a.path}>
+                      <div className="arq">
+                        <span className={`selo ${a.tarefa ? 'selo-tarefa' : ''}`}>{a.tarefa ? 'Tarefa' : 'Módulo'}</span>
+                        <a href={url} target="_blank" rel="noopener noreferrer">
+                          {a.nome}
+                        </a>
+                        <span className="ext">.{a.path.split('.').pop()}</span>
+                      </div>
+                      <Copiar url={url} nome={a.nome} />
+                    </li>
+                  );
+                })}
+              </ul>
+            </article>
+          ))}
+        </div>
+        <p className="fim">Você consegue, Emmy! ♥</p>
+      </section>
     </main>
   );
 }
