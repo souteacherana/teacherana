@@ -17,13 +17,13 @@ const LINKS: {
   title: string;
   featured?: boolean;
 }[] = [
-  {
+  /*{
     href: 'https://www.riseeducacao.com.br/blackdateacher?utm_source=bioh&utm_medium=hnrq&utm_content=bioh',
     img: 'https://dtfnsnlwyzhalvu7.public.blob.vercel-storage.com/LP%20-%20BLACK%202026/black.webp',
     label: 'GARANTA SUA VAGA',
     title: 'BLACK DA TEACHER',
     featured: true,
-  },
+  },*/
   {
     href: 'https://teacherana.com.br/diagnostico-de-precificacao/?utm_source=bioh&utm_medium=bioh&utm_content=bioh',
     img: 'https://dtfnsnlwyzhalvu7.public.blob.vercel-storage.com/BIO/vhs.png',
