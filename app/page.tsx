@@ -29,6 +29,13 @@ const SIZES = {
 export default function Home() {
   return (
     <div className={`home ${inter.variable} ${cinzel.variable}`}>
+      {/* Google AdSense (só na home). Tag comum de propósito: o React a coloca no <head> do HTML
+          entregue pelo servidor, onde o verificador do AdSense procura o código. */}
+      <script
+        async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2045219718928763"
+        crossOrigin="anonymous"
+      />
       <Nav />
 
       <a href={links.vaga} className="ribbon">
