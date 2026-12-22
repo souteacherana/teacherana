@@ -16,7 +16,17 @@ const LINKS: {
   label: string;
   title: string;
   featured?: boolean;
+  /** Enquadramento do banner no celular, onde as laterais são cortadas. */
+  position?: string;
 }[] = [
+  {
+    href: 'https://riseeducacao.com.br/vst',
+    img: '/bio/vst.webp',
+    label: 'Garanta sua vaga',
+    title: 'Workshop Vivendo Só de Turmas',
+    featured: true,
+    position: '35% 50%',
+  },
   /*{
     href: 'https://www.riseeducacao.com.br/blackdateacher?utm_source=bioh&utm_medium=hnrq&utm_content=bioh',
     img: 'https://dtfnsnlwyzhalvu7.public.blob.vercel-storage.com/LP%20-%20BLACK%202026/black.webp',
@@ -70,7 +80,7 @@ export default function BioPage() {
             href={l.href}
             className={`card-banner${l.featured ? ' featured' : ''}`}
           >
-            <img src={l.img} className="banner-img" alt="" />
+            <img src={l.img} className="banner-img" alt="" style={{ objectPosition: l.position }} />
             <div className="banner-body">
               <div className="banner-text">
                 <p className="banner-label">{l.label}</p>
