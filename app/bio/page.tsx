@@ -1,23 +1,21 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from 'next';
-import { dmSans, instrumentSerif } from '@/lib/fonts';
+import { interTight } from '@/lib/fonts';
 import './bio.css';
 
 export const metadata: Metadata = {
   title: 'Teacher Ana | @souteacherana',
 };
 
-const AVATAR = 'https://dtfnsnlwyzhalvu7.public.blob.vercel-storage.com/BIO/ana.png';
-
-/* Para adicionar, remover ou reordenar links, edite só esta lista. */
+/* Para adicionar, remover ou reordenar links, edite só esta lista.
+   Banners na proporção 1200 × 420. Com `featured`, o card ganha borda dourada
+   e o `label` vira botão. */
 const LINKS: {
   href: string;
   img: string;
   label: string;
   title: string;
   featured?: boolean;
-  /** Enquadramento do banner no celular, onde as laterais são cortadas. */
-  position?: string;
 }[] = [
   {
     href: 'https://riseeducacao.com.br/vst',
@@ -25,7 +23,6 @@ const LINKS: {
     label: 'Garanta sua vaga',
     title: 'Workshop Vivendo Só de Turmas',
     featured: true,
-    position: '35% 50%',
   },
   /*{
     href: 'https://www.riseeducacao.com.br/blackdateacher?utm_source=bioh&utm_medium=hnrq&utm_content=bioh',
@@ -54,66 +51,100 @@ const LINKS: {
   },
 ];
 
+function Seta() {
+  return (
+    <svg className="seta" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  );
+}
+
 export default function BioPage() {
   return (
-    <div className={`bio ${dmSans.variable} ${instrumentSerif.variable}`}>
-      {/* HERO */}
-      <div className="hero">
-        <div className="avatar-ring">
-          <div className="avatar-inner">
-            <img src={AVATAR} alt="Teacher Ana" />
-          </div>
-        </div>
-        <h1 className="hero-name">
-          <em>Links Importantes</em>
-        </h1>
-        <p className="hero-handle">@souteacherana</p>
-        <span className="hero-tag">Mentora de professores</span>
-        <div className="divider" />
-      </div>
-
-      {/* LINKS */}
-      <div className="links">
-        {LINKS.map((l) => (
-          <a
-            key={l.href}
-            href={l.href}
-            className={`card-banner${l.featured ? ' featured' : ''}`}
-          >
-            <img src={l.img} className="banner-img" alt="" style={{ objectPosition: l.position }} />
-            <div className="banner-body">
-              <div className="banner-text">
-                <p className="banner-label">{l.label}</p>
-                <p className="banner-title">{l.title}</p>
-              </div>
-              <div className="banner-arrow">⬈</div>
+    <div className={`bio ${interTight.variable}`}>
+      <main>
+        <div className="wrap topo">
+          <header className="perfil">
+            {/* Celular: foto do palco com fade. Computador: foto de estúdio no quadro. */}
+            <picture className="foto">
+              <source media="(min-width: 900px)" srcSet="/bio/ana-estudio.webp" />
+              <img src="/bio/ana-palco.webp" alt="Teacher Ana sorrindo" fetchPriority="high" />
+            </picture>
+            <div className="nome">
+              <h1 className="entra">
+                Teacher <span>Ana</span>
+              </h1>
+              <p className="entra">
+                Mentora de professores
+                <br />
+                <a href="https://www.instagram.com/souteacherana">@souteacherana</a>
+              </p>
             </div>
-          </a>
-        ))}
-      </div>
+          </header>
 
-      {/* BIO */}
-      <div className="bio-section">
-        <div className="bio-box">
-          <p className="bio-label">Quem é</p>
-          <p className="bio-name">Teacher Ana de Araújo</p>
-          <p className="bio-text">
-            <strong>
-              Ana é mãe, esposa, empresária, e foi professora particular antes de ser qualquer
-              outra coisa nessa lista. Começou dando aula em casa pra estar perto das filhas. O
-              que era pra ser “um jeito de ganhar um extra” virou um negócio que cresceu,
-              sustentou a família e mostrou uma verdade incômoda: dar aula boa não era
-              suficiente. Faltava método, estrutura e coragem de cobrar o que valia. <br />
-              <br />
-              Desde 2021, ela ajuda professoras particulares a fazerem o mesmo caminho — sair da
-              agenda lotada e mal paga pra construir um negócio que cresce mesmo quando elas não
-              estão na frente da câmera.
-            </strong>
-          </p>
+          <nav className="links" aria-label="Links">
+            {LINKS.map((l) =>
+              l.featured ? (
+                <a key={l.href} href={l.href} className="card destaque entra">
+                  <span className="banner">
+                    <img src={l.img} alt="" />
+                  </span>
+                  <span className="corpo">
+                    <span className="titulo">{l.title}</span>
+                    <span className="botao">
+                      {l.label}
+                      <Seta />
+                    </span>
+                  </span>
+                </a>
+              ) : (
+                <a key={l.href} href={l.href} className="card rola">
+                  <span className="banner">
+                    <img src={l.img} alt="" />
+                  </span>
+                  <span className="corpo">
+                    <span>
+                      <span className="rotulo">{l.label}</span>
+                      <span className="titulo">{l.title}</span>
+                    </span>
+                    <Seta />
+                  </span>
+                </a>
+              ),
+            )}
+          </nav>
         </div>
-      </div>
 
-      <footer>© 2026 Teacher Ana · Todos os direitos reservados</footer>
+        <section className="sobre">
+          <div className="wrap">
+            <div className="rola">
+              <p className="quem">Quem é a Teacher Ana de Araújo</p>
+              <h2>
+                Dar aula boa não era suficiente. Faltava método, estrutura e coragem de cobrar o que
+                valia.
+              </h2>
+            </div>
+            <div className="texto rola">
+              <p>
+                Ana é mãe, esposa, empresária, e foi professora particular antes de ser qualquer
+                outra coisa nessa lista. Começou dando aula em casa pra estar perto das filhas. O
+                que era pra ser “um jeito de ganhar um extra” virou um negócio que cresceu,
+                sustentou a família e mostrou uma verdade incômoda.
+              </p>
+              <p>
+                Desde 2021, ela ajuda professoras particulares a fazerem o mesmo caminho: sair da
+                agenda lotada e mal paga pra construir um negócio que cresce mesmo quando elas não
+                estão na frente da câmera.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <img src="/bio/lotus.png" alt="" width={72} height={35} />
+        <span>© 2026 Teacher Ana · Todos os direitos reservados</span>
+      </footer>
     </div>
   );
 }
