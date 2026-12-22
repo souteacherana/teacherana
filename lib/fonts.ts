@@ -1,4 +1,4 @@
-import { Cinzel, DM_Sans, Fredoka, Instrument_Serif, Inter } from 'next/font/google';
+import { Cinzel, Fredoka, Inter, Inter_Tight } from 'next/font/google';
 
 // Usada na home (/) para os detalhes em dourado.
 export const cinzel = Cinzel({
@@ -13,18 +13,10 @@ export const inter = Inter({
   display: 'swap',
 });
 
-export const dmSans = DM_Sans({
+// Usada na página /bio.
+export const interTight = Inter_Tight({
   subsets: ['latin'],
-  variable: '--font-dm-sans',
-  axes: ['opsz'],
-  display: 'swap',
-});
-
-export const instrumentSerif = Instrument_Serif({
-  subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
-  variable: '--font-instrument-serif',
+  variable: '--font-inter-tight',
   display: 'swap',
 });
 
